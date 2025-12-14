@@ -1,0 +1,24 @@
+{ "manifest_version" : 2
+, "name": "translate ©overcq"
+, "version": "0.6.0.70"
+, "description": "adds ‛translate’."
+, "icons":
+  { "48": "logo-48.png"
+  }
+, "background":
+  { "persistent": false
+  , "scripts": [ "background.js" ]
+  }
+, "browser_action":
+  { "default_icon": { "19": "icon.gif" }
+  , "default_title": "translate"
+  , "default_popup": "popup.html"
+  }
+, "permissions":
+  [ "contextMenus"
+  , "http://www.translatica.pl/*"
+  ]
+, "externally_connectable":
+  { "ids": []
+  }
+}

@@ -3,7 +3,11 @@
 #   ___   workplace
 #  ¦OUX¦  ‘unix’ ‘shell’ environment
 #  ¦/C+¦  compile
+<<<<<<< HEAD
 #   ---   ‟chromium” extension
+=======
+#   ---   Firefox extension
+>>>>>>> 4f4e5ae (Poprawki)
 #         messages preprocessing
 # ©overcq                on ‟Gentoo Linux 13.0” “x86_64”              2015‒1‒8 #
 ################################################################################

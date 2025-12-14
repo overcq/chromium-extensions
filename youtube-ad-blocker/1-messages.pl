@@ -3,7 +3,11 @@
 #   ___   workplace
 #  ¦OUX¦  ‘unix’ ‘shell’ environment
 #  ¦/C+¦  compile
+<<<<<<< HEAD
 #   ---   ‟chromium” extension
+=======
+#   ---   Firefox extension
+>>>>>>> 4f4e5ae (Poprawki)
 #         messages preparing
 # ©overcq                on ‟Gentoo Linux 13.0” “x86_64”              2015‒1‒8 #
 ################################################################################
@@ -29,7 +33,11 @@ foreach my $Q_file_S_filename ( @ARGV )
     close $Q_file_S;
     $cnt =~ s{([0-9]+)%`([^`]*)`([^`]*)`(?:\s+(\)))?}
     {   $message{ $1 } = $2;
+<<<<<<< HEAD
         'chrome.i18n.getMessage( "'. $1 .'"'. ( $3 ne '' ? ', '. $3 : '' ) .' )'. ( defined( $4 ) ? $4 : '' );
+=======
+        'browser.i18n.getMessage( "'. $1 .'"'. ( $3 ne '' ? ', '. $3 : '' ) .' )'. ( defined( $4 ) ? $4 : '' );
+>>>>>>> 4f4e5ae (Poprawki)
     }eg;
     $cnt =~ s{```([^`]*)```}
     {   my $ret = '';
