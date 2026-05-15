@@ -278,19 +278,19 @@ function H_ocq_Q_object_Z_hash_table_T_eq( a
         return true;
     if( arguments[2] !== undefined )
         for( let k in arguments[2] )
-            if( arguments[2][k] === undefined ) ///domyślnie. muszą być identyczne.
+            if( arguments[2][k] === undefined ) // Domyślnie. Muszą być identyczne.
             {   if( a[k] !== b[k] )
                     return false;
-            }else if( arguments[2][k] === null ) ///uwzględnia tylko, jeśli są zdefiniowane w obu.
+            }else if( arguments[2][k] === null ) // Uwzględnia tylko, jeśli są zdefiniowane w obu.
             {   if( a[k] !== undefined
                 && b[k] !== undefined
                 && a[k] !== b[k]
                 )
                     return false;
-            }else if( typeof arguments[2][k] === "function" ) ///porównuje oba elementy podaną funkcją.
+            }else if( typeof arguments[2][k] === "function" ) // Porównuje oba elementy podaną funkcją.
             {   if( !arguments[2][k]( a[k], b[k] ))
                     return false;
-            }else if( typeof arguments[2][k] === "number" ) ///porównuje z podaną dokładnością —rozumianą zależnie od typu danych.
+            }else if( typeof arguments[2][k] === "number" ) // Porównuje z podaną dokładnością —rozumianą zależnie od typu danych.
             {   if( a[k] === undefined
                 || b[k] === undefined
                 || typeof a[k] !== typeof b[k]
@@ -335,7 +335,7 @@ function H_ocq_Q_object_Z_hash_table_T_eq( a
 }
 //==============================================================================
 function H_ocq_Q_url_M( s
-){  const a = s.match( /^(?:(?:(view-source):)?([^:/?;#]+)?:)?(?:\/\/)?(?:([^:@/?;#]+):([^@/?;#]+)@)?([^/?;#]+(:[0-9]{1,5})?)?(\/[^?;#]*)?(?:([?;][^#]+)?|[?;])?(?:#(.+)?)?$/i ); ///NDFN średnik jest traktowany jako równorzędny separator “query”, ponieważ był używany bez pytajnika przez chyba serwery ‘jsp’, a teraz miałby być używany jako alternatywny separator parametrów!
+){  const a = s.match( /^(?:(?:(view-source):)?([^:/?;#]+)?:)?(?:\/\/)?(?:([^:@/?;#]+):([^@/?;#]+)@)?([^/?;#]+(:[0-9]{1,5})?)?(\/[^?;#]*)?(?:([?;][^#]+)?|[?;])?(?:#(.+)?)?$/i ); //NDFN Średnik jest traktowany jako równorzędny separator “query”, ponieważ był używany bez pytajnika przez chyba serwery ‘jsp’, a teraz miałby być używany jako alternatywny separator parametrów!
     if( a === null )
     {   alert( "‘url’ not recognized\n“"+ s +"”" );
         return;
@@ -1027,7 +1027,7 @@ function H_ocq_E_conf_Q_form_P( form_group
     }
 }
 //==============================================================================
-///sprawdzenie, czy ‹panel konfiguracji›— po wymaganej funkcji.
+// Sprawdzenie, czy ‹panel konfiguracji› — po wymaganej funkcji.
 function H_ocq_E_sh_lib_Q_js_T_conf(
 ){  return window[ "E_conf_Q_form_P_conv" ] !== undefined;
 }
@@ -1155,7 +1155,7 @@ function H_ocq_E_sh_lib_Q_conf_Q_storage_P_conv( k
         return v;
 }
 //------------------------------------------------------------------------------
-/// Uaktualnij zmienne globalne konfiguracji —przez “eval”.
+// Uaktualnij zmienne globalne konfiguracji —przez “eval”.
 function H_ocq_E_sh_lib_Q_conf_I_msg_R_conv_0( o
 ){  let ret = "";
     o = H_ocq_Q_object_R_decode_undefined(o);
@@ -1163,7 +1163,7 @@ function H_ocq_E_sh_lib_Q_conf_I_msg_R_conv_0( o
         ret += "if("+ k +"===undefined)"+ k +"="+ JSON.stringify( H_ocq_E_sh_lib_Q_conf_Q_storage_R_conv( k, o[k] )) +";";
     return ret;
 }
-/// Ustaw zmienne globalne konfiguracji —przez “eval”.
+// Ustaw zmienne globalne konfiguracji —przez “eval”.
 function H_ocq_E_sh_lib_Q_conf_I_msg_R_conv_1( o
 ){  o = H_ocq_Q_object_R_decode_undefined(o);
     let ret = "";
@@ -1171,21 +1171,21 @@ function H_ocq_E_sh_lib_Q_conf_I_msg_R_conv_1( o
         ret += k +"="+ JSON.stringify( H_ocq_E_sh_lib_Q_conf_Q_storage_R_conv( k, o[k] )) +";";
     return ret;
 }
-/// Daj zmienną lokalną ‘hash table’ konfiguracji.
+// Daj zmienną lokalną ‘hash table’ konfiguracji.
 function H_ocq_E_sh_lib_Q_conf_I_msg_R_conv_2( o
 ){  o = H_ocq_Q_object_R_decode_undefined(o);
     for( let k in o )
         o[k] = H_ocq_E_sh_lib_Q_conf_Q_storage_R_conv( k, o[k] );
     return o;
 }
-/// 1. i 2. —przez “eval”.
+// 1. i 2. —przez “eval”.
 function H_ocq_E_sh_lib_Q_conf_I_msg_R_conv_3( o
 ){  o = H_ocq_Q_object_R_decode_undefined(o);
     for( let k in o )
         o[k] = H_ocq_E_sh_lib_Q_conf_Q_storage_R_conv( k, o[k] );
     return "const o="+ JSON.stringify(o) +";for(let k in o)window[k]=o[k];";
 }
-/// Daj obiekt zapisu konfiguracji.
+// Daj obiekt zapisu konfiguracji.
 function H_ocq_E_sh_lib_Q_conf_I_msg_P_conv( o
 ){  for( let k in o )
         o[k] = H_ocq_E_sh_lib_Q_conf_Q_storage_P_conv( k, o[k] );
